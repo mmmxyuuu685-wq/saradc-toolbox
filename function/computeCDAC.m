@@ -1,3 +1,3 @@
-function vTop = computeCDAC( supply, stimulus, ratio )
-  vTop = - ( stimulus.vIn - supply.vRefN ) + ( supply.vRefP - supply.vRefN ) * ratio;
+function vTop = computeCDAC( sample, p, trialRatio )
+  vTop = p.vRef * trialRatio - sample;
 end
