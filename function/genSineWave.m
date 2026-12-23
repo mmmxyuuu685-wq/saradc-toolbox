@@ -1,4 +1,5 @@
 function data = genSineWave( p, toneBin )
   cycles = toneBin * ( 0 : p.fftLen - 1 ).' / p.fftLen;
-  data = p.vCM + p.inputAmplitude * sinpi( 2 * cycles );
+  phases = 2 * pi * cycles;
+  data = p.vRef / 2 * ( 1 + sin( phases ) );
 end

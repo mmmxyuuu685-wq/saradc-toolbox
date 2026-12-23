@@ -1,11 +1,12 @@
 function bits = cbwSarADC( sample, p, capArray )
   bits = nan( 1, p.adcResolution );
-  ratio = 0;
 
   for iBit = 1 : p.adcResolution
-    trialRatio = ratio + capArray.ratio( iBit );
-    vTop = computeCDAC( sample, p, trialRatio );
-    bits( iBit ) = compareVoltage( 0, vTop );
-    ratio = updateSAR( ratio, trialRatio, bits( iBit ) );
+    guess = bits;
+    guess( iBit ) = 1;
+    guess( iBit + 1 : end ) = 0;
+
+    vTop = computeCDAC( capArray, p, sample, guess );
+    bits( iBit ) = vTop <= 0;
   end
 end

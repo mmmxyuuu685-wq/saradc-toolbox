@@ -1,4 +1,5 @@
 function capArray = genCbwCDAC( p )
-  capArray.cap = p.unitCap * [ 2 .^ ( p.adcResolution - 1 : -1 : 0 ), 1 ];
-  capArray.ratio = capArray.cap / ( 2 ^ p.adcResolution * p.unitCap );
+  arrayExponent = [ p.adcResolution - 1 : -1 : 0, 0 ];
+  capWeight = p.radix .^ arrayExponent;
+  capArray = p.unitCap * capWeight;
 end

@@ -1,3 +1,5 @@
 function toneBin = genToneBin( fftLen )
-  toneBin = 2 * randi( fftLen / 4 ) - 1;
+  primeBins = primes( fftLen / 2 - 1 );
+  primeBins( primeBins == 2 ) = [];
+  toneBin = primeBins( randi( length( primeBins ) ) );
 end
